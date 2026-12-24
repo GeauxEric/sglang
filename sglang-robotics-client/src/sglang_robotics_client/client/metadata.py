@@ -14,7 +14,7 @@ from typing import Any
 import msgspec
 import numpy as np
 
-from sglang_robotics_client.errors import ActionClientError
+from sglang_robotics_client.client.errors import ActionClientError
 from sglang_robotics_client.models import Observation, Parameters, RuntimeOptions
 
 

@@ -16,7 +16,7 @@ from collections.abc import Mapping
 from types import TracebackType
 from typing import Literal
 
-from sglang_robotics_client.metadata import PolicyMetadata
+from sglang_robotics_client.client.metadata import PolicyMetadata
 from sglang_robotics_client.models import (
     ActionResult,
     Observation,

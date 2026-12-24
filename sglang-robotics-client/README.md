@@ -35,14 +35,17 @@ with HttpActionClient("http://127.0.0.1:30000") as client:
 
 ```text
 src/sglang_robotics_client/
-  __init__.py   public exports
-  codec.py      msgpack + numpy (__ndarray__) wire codec
-  models.py     msgspec.Struct request and reply types
-  metadata.py   /v1/actions/metadata parsing and local request validation
-  errors.py     ActionClientError and DeadlineExpiredError
-  _wire.py      model <-> server payload translation
-  http.py       HttpActionClient (sync: metadata, generate, release_session)
-  websocket.py  WebSocketActionClient / AsyncWebSocketActionClient (stubbed)
+  __init__.py         public exports (re-exports both subpackages)
+  models.py           msgspec.Struct request and reply types, shared by both
+  client/             talking to the server
+    codec.py          msgpack + numpy (__ndarray__) wire codec
+    metadata.py       /v1/actions/metadata parsing and local request validation
+    errors.py         ActionClientError and DeadlineExpiredError
+    _wire.py          model <-> server payload translation
+    http.py           HttpActionClient (sync: metadata, generate, release_session)
+    websocket.py      WebSocketActionClient / AsyncWebSocketActionClient (stubbed)
+  chunking/           client-side action-chunk buffering, no I/O
+    chunk_buffer.py   ChunkBuffer: when to request, RTC guidance, splicing replies
 ```
 
 ## Behavior

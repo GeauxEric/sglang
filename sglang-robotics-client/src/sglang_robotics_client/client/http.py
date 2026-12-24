@@ -16,9 +16,9 @@ from urllib.parse import quote
 
 import requests
 
-from sglang_robotics_client import _wire, codec
-from sglang_robotics_client.errors import ActionClientError
-from sglang_robotics_client.metadata import PolicyMetadata
+from sglang_robotics_client.client import _wire, codec
+from sglang_robotics_client.client.errors import ActionClientError
+from sglang_robotics_client.client.metadata import PolicyMetadata
 from sglang_robotics_client.models import (
     ActionResult,
     Observation,
