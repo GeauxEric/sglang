@@ -31,6 +31,26 @@ with HttpActionClient("http://127.0.0.1:30000") as client:
     actions = result.actions  # [action_horizon, action_dim]
 ```
 
+## Example: real-time control loop
+
+[`examples/control_loop.py`](examples/control_loop.py) runs a fixed-rate
+control loop (50 Hz by default) against a server serving Pi0.5. The control
+thread owns a `ChunkBuffer` and pops one action row per tick; an inference
+worker thread calls `HttpActionClient.generate` and hands back `ChunkReply`s
+through a queue. Requests carry RTC guidance. Observations are random, shaped
+from `/v1/actions/metadata`. Before the loop starts, `--warmup` requests
+(default 2) are sent and discarded so the server's one-time first-request cost
+does not stall the robot mid-run.
+
+```bash
+python sglang-robotics-client/examples/control_loop.py --url http://127.0.0.1:30000 --ticks 200
+```
+
+The loop logs each request, each reply's outcome and `offset` (rows executed
+while it was in flight, i.e. the measured delay), and ticks where the buffer
+was empty. It ends with a summary. Tune `--s-min` and `--inference-delay` from
+the observed offsets.
+
 ## Layout
 
 ```text
